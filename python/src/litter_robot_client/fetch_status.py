@@ -47,12 +47,25 @@ async def fetch_status() -> dict[str, object]:
         if not account.pets:
             raise RuntimeError("No pets were returned for this account")
 
-        robot = account.robots[0]
+        if len(account.robots) > 1:
+            raise RuntimeError("Multiple Litter Robots were returned for this account")
+        
+        if len(account.pets) == 0:
+            raise RuntimeError("No pets were returned for this account")
+
+        if len(account.robots) == 0:
+            raise RuntimeError("No Litter Robots were returned for this account")
+
+        if len(account.pets) > 1:
+            raise RuntimeError("Multiple pets were returned for this account")
+
         bonnie = account.pets[0]
+        robot = account.robots[0]
+        now = datetime.now(UTC)
 
         weight_history = await bonnie.fetch_weight_history(limit=500)
 
-        now = datetime.now(UTC)
+        
         daily_cutoff = now - timedelta(hours=24)
         weekly_cutoff = now - timedelta(weeks=1)
 
@@ -89,7 +102,7 @@ async def fetch_status() -> dict[str, object]:
 
 def main() -> None:
     status = asyncio.run(fetch_status())
-
+    print(json.dumps(status))
 
 if __name__ == "__main__":
     main()
