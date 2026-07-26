@@ -37,7 +37,7 @@ jobs:
           cache: maven
 
       - name: Set up uv
-        uses: astral-sh/setup-uv@v8
+        uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9
 
       - name: Install Python dependencies
         working-directory: python
