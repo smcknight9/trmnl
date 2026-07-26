@@ -25,3 +25,11 @@ replay_pid*
 
 # secrets`
 .env
+
+# python
+.venv
+**/__pycache__
+*.egg-info
+
+build
+extra
