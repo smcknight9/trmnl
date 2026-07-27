@@ -4,8 +4,7 @@ on:
   workflow_dispatch:
 
   schedule:
-    - cron: "40 6 * * *"
-      timezone: "America/Los_Angeles"
+    - cron: "*/6 * * * *"
 
 permissions:
   contents: read
